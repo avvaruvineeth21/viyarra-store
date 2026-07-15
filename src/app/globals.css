@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0b0d0a;
+  --ink-deep: #060705;
+  --emerald: #0e2b1f;
+  --emerald-deep: #081a12;
+  --gold: #c6a15b;
+  --gold-bright: #e4c583;
+  --champagne: #e9dcc0;
+  --ivory: #f3efe6;
+  --line: rgba(198, 161, 91, 0.22);
+
+  --background: var(--ink);
+  --foreground: var(--ivory);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-emerald: var(--emerald);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-champagne: var(--champagne);
+  --color-ivory: var(--ivory);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Jost", Arial, Helvetica, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+/* signature gold branch divider, reused across sections */
+.branch-divider {
+  width: 120px;
+  height: 26px;
+  display: block;
+  margin: 18px auto;
+}
+.branch-divider path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
