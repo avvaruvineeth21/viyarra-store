@@ -20,25 +20,31 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
       setUser(fbUser);
-      if (fbUser) {
-        const ref = doc(db, "users", fbUser.uid);
-        let snap = await getDoc(ref);
-        if (!snap.exists()) {
-          const newProfile = {
-            uid: fbUser.uid,
-            email: fbUser.email || null,
-            displayName: fbUser.displayName || null,
-            role: "customer",
-            createdAt: serverTimestamp(),
-          };
-          await setDoc(ref, newProfile);
-          snap = await getDoc(ref);
+      try {
+        if (fbUser) {
+          const ref = doc(db, "users", fbUser.uid);
+          let snap = await getDoc(ref);
+          if (!snap.exists()) {
+            const newProfile = {
+              uid: fbUser.uid,
+              email: fbUser.email || null,
+              displayName: fbUser.displayName || null,
+              role: "customer",
+              createdAt: serverTimestamp(),
+            };
+            await setDoc(ref, newProfile);
+            snap = await getDoc(ref);
+          }
+          setProfile(snap.data());
+        } else {
+          setProfile(null);
         }
-        setProfile(snap.data());
-      } else {
+      } catch (err) {
+        console.error("Failed to load user profile:", err);
         setProfile(null);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     });
     return () => unsub();
   }, []);

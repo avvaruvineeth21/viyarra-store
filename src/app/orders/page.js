@@ -13,15 +13,22 @@ function OrdersInner() {
   const justPlaced = searchParams.get("justPlaced");
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (authLoading) return;
     let cancelled = false;
     const run = async () => {
-      const data = user ? await listOrdersForUser(user.uid) : [];
-      if (!cancelled) {
-        setOrders(data);
-        setLoading(false);
+      try {
+        const data = user ? await listOrdersForUser(user.uid) : [];
+        if (!cancelled) {
+          setOrders(data);
+        }
+      } catch (err) {
+        console.error("Failed to load orders:", err);
+        if (!cancelled) setError("We couldn't load your orders. Please try again in a moment.");
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
     run();
@@ -31,6 +38,14 @@ function OrdersInner() {
   }, [user, authLoading]);
 
   if (authLoading || loading) return <p className="text-center text-champagne/50 py-24 font-display text-lg">Loading…</p>;
+
+  if (error) {
+    return (
+      <div className="max-w-md mx-auto px-6 py-28 text-center">
+        <p className="text-red-300 bg-red-900/20 border border-red-700/30 px-4 py-3 text-sm">{error}</p>
+      </div>
+    );
+  }
 
   if (!user) {
     return (
