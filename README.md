@@ -1,4 +1,4 @@
-# Your Clothing Store — Full E-Commerce Web App
+# VIYARRA — Full E-Commerce Web App
 
 A complete, deployable online store built with Next.js, Firebase, and Razorpay.
 
